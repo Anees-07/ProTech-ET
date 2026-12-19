@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="10" ry="10" fill="url(#iconGrad)"/>
+  <text x="7" y="34" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" fill="white" letter-spacing="-1">P</text>
+  <text x="22" y="34" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" fill="white">T</text>
+  <polygon points="38,28 41,22 44,28" fill="white" opacity="0.9"/>
+  <line x1="41" y1="22" x2="41" y2="35" stroke="white" stroke-width="2" opacity="0.9"/>
+</svg>
