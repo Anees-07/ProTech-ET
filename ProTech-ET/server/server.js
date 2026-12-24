@@ -1,40 +1,51 @@
+
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
-const path = require('path');
-const connectDB = require('./config/db');
 
 dotenv.config();
-connectDB();
+
+const connectDB = require('./config/db');
 
 const app = express();
 
-// Middleware
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: process.env.CLIENT_URL,
   credentials: true,
 }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Connect to MongoDB before handling API requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database error:', error.message);
+    res.status(500).json({
+      message: 'Database connection failed',
+    });
+  }
+});
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'ProTech ET API is running' });
+  res.json({
+    success: true,
+    message: 'ProTech ET API is running',
+  });
 });
 
-// Routes
+// API routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/transactions', require('./routes/transactionRoutes'));
 app.use('/api/budgets', require('./routes/budgetRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 
-// Global error handler (must be last)
 const { errorHandler } = require('./middleware/errorMiddleware');
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 ProTech ET Server running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
-});
+module.exports = app;
+
